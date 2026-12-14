@@ -1,4 +1,18 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Freiraum – Vom Gipfel ins Detail · hoeger.dev</title>
+<!doctype html><html lang="de"><meta charset="utf-8">
+<!-- Birdsong: Kinoton, Single Blackbird at Dawn. CC0 1.0, https://freesound.org/people/Kinoton/sounds/346853/ . Excerpt 00:37–00:53, low cut, levels and fades as in sample 2. -->
+<!-- Bedřich Smetana, Vltava. Musopen Kickstarter recording 2012, CC0 1.0, edited excerpt. https://commons.wikimedia.org/wiki/File:Smetana,_M%C3%A1_vlast_-_Vltava_-_The_Moldau.ogg -->
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (location.hash) {
+    try { history.replaceState(history.state,'',location.href.split('#')[0]) } catch { location.hash='top' }
+  }
+  // The old document may still have automatic scroll restoration enabled.
+  addEventListener('pageshow', event => {
+    if (!event.persisted) requestAnimationFrame(() => scrollTo({top:0,left:0,behavior:'instant'}))
+  }, {once:true})
+}
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Freiraum – Vom Gipfel ins Detail · hoeger.dev</title>
 <meta name="description" content="Eine interaktive Reise vom Gipfel ins Detail. Scrolle selbst oder wähle „Flug starten“. Ein fiktives Coaching-Konzept von Michael Höger.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Freiraum – Vom Gipfel ins Detail">
@@ -8,10 +22,10 @@
 <meta property="og:image:alt" content="Wanderer auf einem Felsen vor dem nebligen Tal">
 <meta name="theme-color" content="#112522">
 <link rel="icon" href="../../icon.svg">
-<link rel="preload" href="../hantel/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="story.css?v=freiraum8"><body class="hill" id="top">
-<main><div class="scene"><div class="frame"><img src="vorschau.jpg" fetchpriority="high" alt="Blick über nebelverhangene Bergketten"><video muted playsinline preload="metadata" aria-hidden="true" poster="vorschau.jpg" src="flug-tal.mp4?v=freiraum5"></video><img class="lens wing" alt="" fetchpriority="low" data-src="fluegel.webp" decoding="async"><img class="near" fetchpriority="low" src="freiraum.webp" alt=""><div class="mist"></div><div class="shade"></div>
+<link rel="preload" href="../hantel/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="story.css?v=freiraum10"><body class="hill" id="top">
+<main><div class="scene"><div class="frame"><img src="vorschau.jpg" fetchpriority="high" alt="Blick über nebelverhangene Bergketten"><video muted playsinline preload="metadata" aria-hidden="true" poster="vorschau.jpg" src="flug-tal.mp4?v=freiraum7"></video><img class="lens wing" alt="" fetchpriority="low" data-src="fluegel.webp" decoding="async"><img class="near" fetchpriority="low" src="freiraum.webp" alt=""><div class="mist"></div><div class="shade"></div>
 <header>
-<b><svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 34 19 10l10 14 8-11 17 21M10 34l9-12 9 12M28 34 39 21l9 13"/><circle cx="30" cy="8" r="5" stroke="none" fill="#ffc76d"/></svg>Freiraum</b>
+<a class="summit" href="#top" aria-label="Freiraum – Zurück zum Gipfel"><b><svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 34 19 10l10 14 8-11 17 21M10 34l9-12 9 12M28 34 39 21l9 13"/><circle cx="30" cy="8" r="5" stroke="none" fill="#ffc76d"/></svg>Freiraum</b></a>
 <div class="tools"><button class="locale" type="button" aria-label="Switch to English" lang="en">EN</button><a href="#start">Zum Coaching</a></div></header>
 <div class="copy"><small>Mara Winter <i></i> <span>Einzelcoaching</span></small>
 <h1 lang="de">Raum für<br>deinen <span class="ink"><span>Weg.</span>
@@ -24,12 +38,12 @@
 <path d="M4 54C13 39 39 16 53 16C61 16 65 21 62 32C59 50 42 95 43 112C58 95 91 40 104 37C111 35 116 38 114 47C109 72 106 88 107 99C123 80 153 15 184 4C196 0 202 8 192 14C159 33 132 93 111 111C103 119 95 114 95 100C94 89 98 67 101 55C81 79 60 118 46 125C38 129 30 126 31 112C31 91 49 43 50 27C35 33 14 52 6 59Q0 61 4 54Z"/>
 <path fill-rule="evenodd" d="M173 76C155 55 113 99 124 114C130 123 143 115 159 99C153 121 173 119 199 92L197 87C178 103 170 110 169 105C169 98 180 81 182 74C183 68 176 69 173 76ZM169 81C164 74 137 90 134 109C142 107 158 95 169 81Z"/>
 <path fill-rule="evenodd" d="M201 73C192 86 180 113 193 115C204 116 220 99 228 91L218 113C190 124 153 149 161 166C172 188 208 151 228 117C245 108 272 105 291 104Q297 102 291 100C267 95 247 100 232 106L250 71C251 66 242 65 239 70C227 84 207 105 199 105C198 101 209 83 212 76C215 70 205 67 201 73ZM212 125C200 146 172 173 168 163C166 155 190 135 212 125Z"/>
-<path d="M263 86C274 80 277 90 269 96C258 101 256 91 263 86Z"/></svg></span></h1><p>Du stehst vor einer beruflichen Entscheidung? Im Einzelcoaching schauen wir genau hin und finden gemeinsam heraus, was du als Nächstes ausprobieren möchtest.</p><a class="journey" href="#start">
+<path d="M263 86C274 80 277 90 269 96C258 101 256 91 263 86Z"/></svg></span></h1><p>Du stehst vor einer beruflichen Entscheidung? Im Einzelcoaching schauen wir genau hin und finden gemeinsam heraus, was du als Nächstes ausprobieren möchtest.</p><div class="launch"><a class="journey" href="#start">
 <svg class="contours" viewBox="0 0 64 64" fill="none" aria-hidden="true">
 <g stroke="currentColor"><path d="M56 19C63 28 62 47 47 54S18 65 9 50S2 26 15 13S28 3 39 5S49 10 56 19Z"/><path opacity=".6" d="M50 20C58 32 52 46 39 51S15 53 12 41S13 23 23 15S42 8 50 20Z"/><path opacity=".45" d="M46 23C52 35 44 43 34 46S15 41 20 29S39 12 46 23Z"/></g><path d="M29 24Q29 23 30 24L42 31Q43 32 42 33L30 40Q29 41 29 40Z" fill="currentColor"/></svg>
 <span>Flug starten</span>
 <svg class="trace" viewBox="0 0 188 26" aria-hidden="true"><path d="M1 15C53 7 123 19 141 11C163 1 133 -4 137 8C141 24 173 23 185 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/></svg>
-</a></div>
-<button class="stopflight" hidden type="button">Pause</button><div class="bottom"><span>Zum Entdecken scrollen</span><span>Konzept von hoeger.dev</span></div></div><div id="detail" aria-hidden="true"></div></div>
+</a><button class="sound" type="button" aria-label="Musik" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.7a5 5 0 010 6.6M18.5 5.5a9.3 9.3 0 010 13"/><path class="silent" d="M16 9l5.5 6M21.5 9L16 15"/></svg><span aria-hidden="true">Musik an</span></button></div></div>
+<button class="sound meadow" type="button" aria-label="Vogelgesang" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.7a5 5 0 010 6.6M18.5 5.5a9.3 9.3 0 010 13"/><path class="silent" d="M16 9l5.5 6M21.5 9L16 15"/></svg><span aria-hidden="true">Vogelgesang aus</span></button><div class="flightbar" hidden><button class="sound" type="button" aria-label="Musik" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.7a5 5 0 010 6.6M18.5 5.5a9.3 9.3 0 010 13"/><path class="silent" d="M16 9l5.5 6M21.5 9L16 15"/></svg></button><button class="stopflight" hidden type="button">Pause</button></div><div class="bottom"><span>Zum Entdecken scrollen</span><span>Konzept von hoeger.dev</span></div></div><div id="detail" aria-hidden="true"></div></div>
 <section id="start"><div><small>Perspektivwechsel</small><h2>Was siehst du, wenn du genauer hinschaust?</h2></div><div><p class="prompt">Was bewegt dich gerade?</p><button aria-pressed="false" data-answer="Stell dir einen gewöhnlichen Dienstag in deinem neuen Job vor. Was wäre anders als heute?">Neuanfang</button><button aria-pressed="false" data-answer="Welche Möglichkeit würdest du für eine Woche ausprobieren, wenn du dich noch nicht festlegen müsstest?">Entscheidung</button><button aria-pressed="false" data-answer="Welche Aufgabe könntest du diese Woche abgeben? Im Erstgespräch schauen wir, was dich bisher davon abhält.">Überlastung</button><p id="answer" aria-live="polite">Stell dir einen gewöhnlichen Dienstag in deinem neuen Job vor. Was wäre anders als heute?</p><small>Fiktives Beispiel · Deine Auswahl bleibt im Browser.</small></div></section></main>
-<footer class="row"><a href="#top">Zurück zum Gipfel</a><a href="https://hoeger.dev/impressum/">Impressum</a><a href="https://hoeger.dev/datenschutz/">Datenschutz</a></footer><script defer src="resting-wings.js?v=3"></script><script defer src="story.js?v=freiraum8"></script></body></html>
+<footer class="row"><a href="#top">Zurück zum Gipfel</a><a href="https://hoeger.dev/impressum/">Impressum</a><a href="https://hoeger.dev/datenschutz/">Datenschutz</a></footer><script defer src="resting-wings.js?v=3"></script><script defer src="story.js?v=freiraum11"></script></body></html>

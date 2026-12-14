@@ -23,6 +23,140 @@ let desired = 0
 let running = false
 let pausedInside = false
 const stop = document.querySelector('.stopflight')
+const flightbar = document.querySelector('.flightbar')
+const soundButtons = document.querySelectorAll('.sound')
+let soundOn = history.state?.freiraumSound !== false
+// The selected recording already has a gentle fade at each end. Loop the
+// complete, unchanged 16 seconds, with a single source and no overlapping tails.
+const meadow = (() => {
+  const control = document.querySelector('.meadow')
+  const asset = 'amsel.mp3'
+  let context, buffer, loading, source, volume
+  let enabled = false
+  let stoppedAt = 0
+
+  function atRest() {
+    const end = frame.parentElement.offsetHeight - frame.offsetHeight
+    return !running && !reduce.matches && frame.hasAttribute('data-landed') &&
+      Math.abs(scrollY - end) <= 1
+  }
+  function prepare() {
+    if (!soundOn || document.hidden) return
+    try {
+      if (!context) context = new (window.AudioContext || window.webkitAudioContext)()
+      if (context.state !== 'running') context.resume().then(play).catch(() => {})
+      if (loading || buffer) return
+      loading = fetch(asset).then(response => {
+        if (!response.ok) throw new Error('Birdsong unavailable')
+        return response.arrayBuffer()
+      }).then(data => context.decodeAudioData(data)).then(decoded => {
+        // Some WebKit decoders retain this MP3's 1,105 priming and 623
+        // padding samples at 44.1 kHz. Leave gapless decoders untouched.
+        const frames = 16 * decoded.sampleRate
+        if (decoded.length > frames) {
+          const first = Math.min(decoded.length - frames, Math.round(1105 * decoded.sampleRate / 44100))
+          buffer = context.createBuffer(decoded.numberOfChannels, frames, decoded.sampleRate)
+          for (let channel = 0; channel < decoded.numberOfChannels; channel++) {
+            buffer.copyToChannel(decoded.getChannelData(channel).subarray(first, first + frames), channel)
+          }
+        } else buffer = decoded
+        play()
+      }).catch(() => {
+        loading = null
+        if (enabled) { enabled = false; updateSound() }
+      })
+    } catch { /* Do not interrupt the flight if Web Audio is unavailable. */ }
+  }
+  function play() {
+    if (!enabled || !soundOn || document.hidden || !atRest() || source ||
+        !buffer || context.state !== 'running') return
+    source = context.createBufferSource()
+    volume = context.createGain()
+    source.buffer = buffer
+    source.loop = true
+    source.loopStart = 0
+    source.loopEnd = buffer.duration
+    source.connect(volume).connect(context.destination)
+    source.start(Math.max(context.currentTime, stoppedAt))
+  }
+  function silence(immediate = false) {
+    if (!source) return
+    const old = source
+    const gain = volume
+    source = volume = null
+    const now = context.currentTime
+    stoppedAt = now + (immediate ? 0 : .008)
+    if (immediate) gain.disconnect()
+    else {
+      gain.gain.setValueAtTime(1, now)
+      gain.gain.linearRampToValueAtTime(0, stoppedAt)
+    }
+    old.onended = () => { old.disconnect(); gain.disconnect() }
+    old.stop(stoppedAt)
+  }
+  function leave() {
+    enabled = false
+    control.hidden = true
+    silence(true)
+  }
+  function sync() {
+    if (!atRest()) {
+      if (!control.hidden || enabled) leave()
+    } else if (control.hidden) {
+      // Manual scrolling offers an explicit listen button, never autoplay.
+      control.hidden = false
+      updateSound()
+    }
+  }
+  function land(focusControl) {
+    if (!atRest() || document.hidden) return
+    control.hidden = false
+    enabled = soundOn
+    updateSound()
+    if (focusControl) control.focus({preventScroll:true})
+    play()
+  }
+  function toggle() {
+    enabled = soundOn && atRest()
+    if (!soundOn) return silence()
+    if (running || enabled) prepare()
+    if (enabled) play()
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? silence(true) : play())
+  window.addEventListener('pagehide', leave)
+  return {prepare, land, leave, sync, toggle, active: () => enabled}
+})()
+
+function updateSound() {
+  const en = document.documentElement.lang === 'en'
+  for (const button of soundButtons) {
+    const end = button.classList.contains('meadow')
+    const active = end ? meadow.active() : soundOn
+    const name = end ? (en ? 'Birdsong' : 'Vogelgesang') : (en ? 'Music' : 'Musik')
+    button.setAttribute('aria-label', end ? name : (en ? 'Music and birdsong' : 'Musik und Vogelgesang'))
+    button.setAttribute('aria-pressed',String(active))
+    button.title = end ? (en ? (active ? 'Mute birdsong' : 'Play birdsong') : (active ? 'Vogelgesang ausschalten' : 'Vogelgesang einschalten')) :
+      (en ? (active ? 'Mute sound' : 'Enable sound') : (active ? 'Ton ausschalten' : 'Ton einschalten'))
+    const text = button.querySelector('span')
+    if (text) text.textContent = name + (en ? (active ? ' on' : ' off') : (active ? ' an' : ' aus'))
+  }
+}
+for (const button of soundButtons) button.onclick = () => {
+  soundOn = button.classList.contains('meadow') ? !meadow.active() : !soundOn
+  try { history.replaceState({...history.state,freiraumSound:soundOn}, '') } catch { /* Optional, scoped to this history entry. */ }
+  video.muted = !running || !soundOn
+  meadow.toggle()
+  updateSound()
+}
+// The last video sample is held for the five-second still-image zoom.
+// One media clock keeps the music aligned after buffering and resuming.
+const zoomSeconds = 5.2
+const approach = .655
+const cutTime = () => video.duration - zoomSeconds
+function flightTime(t) {
+  return t < approach ? t/approach * cutTime() :
+    cutTime() + (t-approach)/(1-approach) * zoomSeconds
+}
 
 const resting = hill && wing && typeof createRestingWings === 'function' ? createRestingWings(wing) : null
 if (resting) wing.addEventListener('load', paint)
@@ -39,7 +173,7 @@ function magnify(t, flight, w, h) {
   const pos = .70 - .32 * clamp(flight/.43) + .30 * clamp((flight-.60)/.31)
   const open = smooth(.655,.845,t)
   // End at the selected open-wing framing. Once the camera stops, only the wings can move.
-  const close = smooth(.85,.96,t)
+  const close = smooth(.85,1,t)
   const fit = Math.max(cover, Math.min(.79*w/282, .65*h/188))
   const wide = smooth(1.15,1.85,w/h)
   const target = Math.min(w * mix(.00302,.00262,wide),h*.00474)
@@ -77,10 +211,14 @@ function prepareDetail() {
 function paint() {
   const h = frame.offsetHeight
   const w = frame.offsetWidth
-  const t = reduce.matches ? 0 : clamp(scrollY/Math.max(1,frame.parentElement.offsetHeight-h))
+  const distance = Math.max(1,frame.parentElement.offsetHeight-h)
+  // Fractional browser zoom can leave the stopped frame a fraction of a CSS pixel short.
+  const atEnd = hill && !running && Math.abs(scrollY-distance) <= 1
+  const t = reduce.matches ? 0 : atEnd ? 1 : clamp(scrollY/distance)
   const flight = hill ? clamp(t/.655) : t
   if (video?.duration && !running) {
-    desired = flight * (video.duration-1/48)
+    desired = hill ? (pausedInside || t === 1 ? flightTime(t) : Math.min(flightTime(t),cutTime()-1/48)) :
+      flight * (video.duration-1/48)
     seek()
   }
   if (hill) {
@@ -98,11 +236,12 @@ function paint() {
     copy.style.opacity = 1-fade
     copy.style.transform = 'translateY('+(-fade*58)+'px)'
     copy.inert = fade>.95
-    if (pausedInside && (t<=.005 || t>=.997 || reduce.matches)) pausedInside = false
-    const rest = pausedInside || running || reduce.matches ? 0 : smooth(.916,.96,t)
+    if (pausedInside && (t>=.997 || reduce.matches)) pausedInside = false
+    const rest = pausedInside || running || reduce.matches ? 0 : smooth(.956,1,t)
     if(resting) resting(rest)
     frame.toggleAttribute('data-landed',rest >= 1)
-    stop.hidden = !running && !pausedInside
+    meadow.sync()
+    flightbar.hidden = stop.hidden = !running && !pausedInside
     const action = running ? 'Pause' : document.documentElement.lang === 'en' ? 'Resume' : 'Fortsetzen'
     if (stop.textContent !== action) stop.textContent = action
     near.style.transform = 'translateX('+(-flight*120)+'%) scale('+(1+flight*1.3)+')'
@@ -123,56 +262,149 @@ paint()
 
 if (hill) {
   const start = document.querySelector('.journey')
+  const summit = document.querySelector('header a.summit')
+  const flightLength = () => Math.max(1, frame.parentElement.offsetHeight - frame.offsetHeight)
+  const scrollFlight = top => scrollTo({top, left: 0, behavior: 'instant'})
   let animation = 0
-  let zoomAt = 0
+  let attempt = 0
+  let touchStart = null
+  let wheelTravel = 0
+  let lastWheel = 0
+
+  function stopPlayback(allowResume) {
+    running = false
+    ++attempt
+    cancelAnimationFrame(animation)
+    video.muted = true
+    video.pause()
+    pausedInside = allowResume && !video.error && !reduce.matches
+  }
 
   function pause(allowResume = true) {
     if (!running) return
-    running = false
-    cancelAnimationFrame(animation)
-    video.pause()
-    pausedInside = allowResume && !video.error && !reduce.matches
+    stopPlayback(allowResume)
     paint()
   }
 
-  function tick(now) {
+  function tick() {
     if (!running) return
-    const length = frame.parentElement.offsetHeight - frame.offsetHeight
-    const t = zoomAt ? .655 + .345 * clamp((now - zoomAt)/5200) :
-      .655 * clamp(video.currentTime/(video.duration - 1/48))
-    if (Number.isFinite(t)) scrollTo(0, Math.round(length*t))
-    if (t >= 1) return pause(false)
+    const time = video.currentTime
+    const t = video.ended ? 1 : time < cutTime() ? approach * time / cutTime() :
+      approach + (1 - approach) * clamp((time - cutTime()) / zoomSeconds)
+    if (Number.isFinite(t)) scrollFlight(Math.round(flightLength() * t))
+    if (t >= 1) {
+      const focusControl = flightbar.contains(document.activeElement)
+      pause(false)
+      meadow.land(focusControl)
+      return
+    }
+    if (video.paused) return pause()
     animation = requestAnimationFrame(tick)
   }
 
-  async function playFlight(event) {
-    if (reduce.matches || video.error || running) return
-    event.preventDefault()
+  async function playFlight(resume) {
+    meadow.leave()
+    meadow.prepare()
+    const ticket = ++attempt
+    wheelTravel = lastWheel = 0
+    const progress = resume ? clamp(scrollY / flightLength()) : 0
     prepareDetail()
     running = true
     pausedInside = false
-    const progress = clamp(scrollY / Math.max(1,frame.parentElement.offsetHeight-frame.offsetHeight))
-    zoomAt = progress >= .655 ? performance.now()-5200*(progress-.655)/.345 : 0
-    stop.textContent = 'Pause'
-    stop.hidden = false
-    stop.focus({preventScroll:true})
+    if (!resume) scrollFlight(0)
+    paint()
+    stop.focus({preventScroll: true})
     try {
-      if (progress < .655) await video.play()
-      if (running) animation = requestAnimationFrame(tick)
-    } catch { pause() }
+      const when = resume && Number.isFinite(video.duration) ? flightTime(progress) : 0
+      if (video.currentTime !== when) video.currentTime = when
+      video.muted = !soundOn
+      await video.play()
+      if (ticket === attempt) animation = requestAnimationFrame(tick)
+    } catch {
+      if (ticket === attempt) pause()
+    }
   }
-  start.addEventListener('click',playFlight)
-  stop.onclick = event => running ? pause() : playFlight(event)
-  video.addEventListener('ended', () => { if (running) zoomAt = performance.now() })
+
+  start.addEventListener('click', event => {
+    if (running) {
+      event.preventDefault()
+      return
+    }
+    if (reduce.matches || video.error) return
+    event.preventDefault()
+    playFlight(false)
+  })
+  stop.onclick = event => {
+    event.preventDefault()
+    if (event.detail > 1) return
+    if (running) pause()
+    else if (pausedInside && !reduce.matches && !video.error) playFlight(true)
+  }
+
+  for (const link of document.querySelectorAll('header a.summit, footer a[href="#top"]')) {
+    link.addEventListener('click', event => {
+      event.preventDefault()
+      meadow.leave()
+      stopPlayback(false)
+      if (location.hash) {
+        const url = new URL(location.href)
+        url.hash = ''
+        try { history.replaceState(history.state, '', url) } catch { /* Local previews can restrict URL updates. */ }
+      }
+      scrollFlight(0)
+      desired = 0
+      if (video.currentTime !== 0) video.currentTime = 0
+      buttons[0].click()
+      summit.focus({preventScroll: true})
+      paint()
+    })
+  }
+
+  // The coaching link and tabbing out of the player are deliberate navigation.
+  document.querySelector('.tools a').addEventListener('click', () => {
+    meadow.leave()
+    pause(false)
+  })
+  flightbar.addEventListener('focusout', event => {
+    const next = event.relatedTarget
+    if (next && !frame.contains(next)) pause()
+  })
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.clientX >= document.documentElement.clientWidth) pause()
+  }, {passive: true})
+  window.addEventListener('pagehide', () => pause())
   video.addEventListener('error', () => pause(false))
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
-  window.addEventListener('keydown', e => {
-    if (['Escape','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Tab'].includes(e.key)) pause()
-  })
-  for (const event of ['touchstart','wheel','pointerdown']) {
-    window.addEventListener(event, e => { if (!stop.contains(e.target)) pause() }, {passive:true})
-  }
   reduce.addEventListener('change', () => pause(false))
+
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') return pause()
+    if (event.defaultPrevented || event.altKey || event.metaKey) return
+    if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) return
+    if (event.target.closest?.('input, textarea, select, [contenteditable]')) return
+    if (event.key === ' ' && event.target.closest?.('button, a[href]')) return
+    pause()
+  })
+  window.addEventListener('wheel', event => {
+    if (!running || event.ctrlKey || !event.deltaY) return
+    // A trackpad can send a final tiny delta after the user presses Start.
+    const delta = event.deltaMode === 0 ? event.deltaY : event.deltaY * 16
+    if (event.timeStamp - lastWheel > 140 || delta * wheelTravel < 0) wheelTravel = 0
+    lastWheel = event.timeStamp
+    wheelTravel += delta
+    if (Math.abs(wheelTravel) >= 6) pause()
+  }, {passive: true})
+  window.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null
+  }, {passive: true})
+  window.addEventListener('touchmove', event => {
+    if (touchStart && event.touches.length === 1) {
+      const touch = event.touches[0]
+      const vertical = Math.abs(touch.clientY - touchStart.clientY)
+      if (touch.identifier === touchStart.identifier && vertical > 6 &&
+          vertical > Math.abs(touch.clientX - touchStart.clientX)) pause()
+    }
+  }, {passive: true})
 }
 
 if (hill) {
@@ -204,8 +436,12 @@ if (hill) {
   const hero = document.querySelector('.frame img')
   function setLanguage(en) {
     document.documentElement.lang = en ? 'en':'de'
+    updateSound()
     document.title = en ? 'Freiraum · A journey from the summit · hoeger.dev' : 'Freiraum · Eine Reise vom Gipfel ins Detail · hoeger.dev'
     hero.alt = en ? 'A hiker overlooking a misty mountain valley' : 'Blick über nebelverhangene Bergketten'
+    const logo = document.querySelector('header .summit')
+    logo.setAttribute('aria-label', en ? 'Freiraum – Back to the summit' : 'Freiraum – Zurück zum Gipfel')
+    logo.title = en ? 'Back to the summit' : 'Zurück zum Gipfel'
     change.lang = en ? 'de':'en'
     change.textContent = en ? 'DE':'EN'
     change.setAttribute('aria-label',en ? 'Auf Deutsch wechseln':'Switch to English')
@@ -227,7 +463,7 @@ if (hill) {
     const url=new URL(location.href)
     if(en)url.searchParams.set('lang','en')
     else url.searchParams.delete('lang')
-    try { history.replaceState(null,'',url) } catch { /* Local previews can restrict URL updates. */ }
+    try { history.replaceState(history.state,'',url) } catch { /* Local previews can restrict URL updates. */ }
     setLanguage(en)
   }
   setLanguage(wantsEnglish())

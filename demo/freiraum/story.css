@@ -158,3 +158,25 @@ footer.row{flex-wrap:wrap}footer a{padding:10px 0;text-decoration:underline;text
   .hill .bottom:after { transition:opacity .55s }
   .hill .frame[data-landed] .bottom:after { opacity:0 }
 }
+
+/* Keep the original wordmark, with a large keyboard and touch target. */
+.hill header .summit{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;text-shadow:none}
+.hill header .summit:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:4px}
+.hill header .summit:hover b{color:var(--warm)}
+/* Playback controls stay out of the landing shot. */
+.hill .launch,.hill .flightbar:not([hidden]){display:flex;align-items:center;gap:clamp(16px,2.1vw,38px)}
+.hill .launch{flex-wrap:wrap;row-gap:0}
+.hill .sound{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-width:44px;min-height:44px;background:transparent;border:none;border-radius:4px;padding:0 6px;margin:0;color:var(--paper);font:550 clamp(14px,1vw,17px)/1.2 B,sans-serif;text-shadow:0 1px 5px #071713}
+.hill .sound svg{color:var(--warm);filter:drop-shadow(0 1px 3px #07171388)}
+.hill .sound:hover{color:var(--warm)}
+.hill .sound[aria-pressed=true] .silent,.hill .sound[aria-pressed=false] .waves{display:none}
+.hill .flightbar{position:absolute;top:max(86px,11.5svh);right:var(--edge);z-index:4}
+.hill .flightbar:not([hidden]){gap:7px}
+.hill .flightbar .stopflight,.hill .flightbar .sound{position:static;min-height:44px;background:#0b211de8;border:1px solid #fff9;border-radius:6px;color:#fff}
+.hill .meadow{position:absolute;top:calc(5vh + 56px);right:var(--edge);z-index:4;background:#0b211dee;color:#fff9e9;border:1px solid #f7e4baad;border-radius:23px;padding:0 16px 0 13px;font-size:15px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 10px #081c1820}
+.hill .meadow[aria-pressed=false]{border-color:#fff9}
+.hill .meadow:hover{background:#173932;color:#fff}
+.hill .meadow:focus-visible{outline:3px solid #ffdf97;outline-offset:3px;box-shadow:0 0 0 7px #0b211de6}
+.hill .meadow[hidden]{display:none}
+@media(max-width:380px){.hill .launch{gap:9px}.hill .launch .sound{padding:0 3px}.hill .journey{gap:7px}.hill .journey span{font-size:20px}}
+@media(max-height:570px),(prefers-reduced-motion:reduce){.hill .launch,.hill .flightbar:not([hidden]){display:none}}
