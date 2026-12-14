@@ -21,6 +21,8 @@ function smooth(a,b,t) {
 const mix = (a,b,t) => a+(b-a)*t
 let desired = 0
 let running = false
+let pausedInside = false
+const stop = document.querySelector('.stopflight')
 
 function seek() {
   if (!running && video?.duration && !video.seeking && Math.abs(desired-video.currentTime) > .003) {
@@ -93,6 +95,10 @@ function paint() {
     copy.style.opacity = 1-fade
     copy.style.transform = 'translateY('+(-fade*58)+'px)'
     copy.inert = fade>.95
+    if (pausedInside && (t<=.005 || t>=.997 || reduce.matches)) pausedInside = false
+    stop.hidden = !running && !pausedInside
+    const action = running ? 'Pause' : document.documentElement.lang === 'en' ? 'Resume' : 'Fortsetzen'
+    if (stop.textContent !== action) stop.textContent = action
     near.style.transform = 'translateX('+(-flight*120)+'%) scale('+(1+flight*1.3)+')'
     near.style.opacity = clamp(1-4*flight)
   } else if (near) {
@@ -111,16 +117,15 @@ paint()
 
 if (hill) {
   const start = document.querySelector('.journey')
-  const stop = document.querySelector('.stopflight')
   let animation = 0
   let zoomAt = 0
 
-  function pause() {
+  function pause(allowResume = true) {
     if (!running) return
     running = false
     cancelAnimationFrame(animation)
     video.pause()
-    stop.hidden = true
+    pausedInside = allowResume && !video.error && !reduce.matches
     paint()
   }
 
@@ -130,26 +135,30 @@ if (hill) {
     const t = zoomAt ? .655 + .345 * clamp((now - zoomAt)/5200) :
       .655 * clamp(video.currentTime/(video.duration - 1/48))
     if (Number.isFinite(t)) scrollTo(0, Math.round(length*t))
-    if (t >= 1) return pause()
+    if (t >= 1) return pause(false)
     animation = requestAnimationFrame(tick)
   }
 
-  start.addEventListener('click', async event => {
+  async function playFlight(event) {
     if (reduce.matches || video.error || running) return
     event.preventDefault()
     prepareDetail()
     running = true
-    zoomAt = 0
+    pausedInside = false
+    const progress = clamp(scrollY / Math.max(1,frame.parentElement.offsetHeight-frame.offsetHeight))
+    zoomAt = progress >= .655 ? performance.now()-5200*(progress-.655)/.345 : 0
+    stop.textContent = 'Pause'
     stop.hidden = false
     stop.focus({preventScroll:true})
     try {
-      await video.play()
+      if (progress < .655) await video.play()
       if (running) animation = requestAnimationFrame(tick)
     } catch { pause() }
-  })
-  stop.onclick = pause
+  }
+  start.addEventListener('click',playFlight)
+  stop.onclick = event => running ? pause() : playFlight(event)
   video.addEventListener('ended', () => { if (running) zoomAt = performance.now() })
-  video.addEventListener('error', pause)
+  video.addEventListener('error', () => pause(false))
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
   window.addEventListener('keydown', e => {
     if (['Escape','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Tab'].includes(e.key)) pause()
@@ -157,7 +166,7 @@ if (hill) {
   for (const event of ['touchstart','wheel','pointerdown']) {
     window.addEventListener(event, e => { if (!stop.contains(e.target)) pause() }, {passive:true})
   }
-  reduce.addEventListener('change', pause)
+  reduce.addEventListener('change', () => pause(false))
 }
 
 if (hill) {
