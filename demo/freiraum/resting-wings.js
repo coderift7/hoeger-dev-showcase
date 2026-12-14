@@ -57,7 +57,7 @@ function createRestingWings(photo) {
 
   function renderer() {
     const gl = surface.getContext('webgl', {
-      antialias:false, alpha:true, depth:false, premultipliedAlpha:false, powerPreference:'low-power'
+      antialias:false, alpha:true, depth:false, premultipliedAlpha:true, powerPreference:'low-power'
     })
     if (!gl || photo.naturalWidth !== 2720 || photo.naturalHeight !== 1530) return null
     const program = gl.createProgram()
@@ -127,7 +127,10 @@ function createRestingWings(photo) {
         // Blend the revealed rim into the out-of-focus area just behind it.
         vec2 ray = uv-screen;
         vec3 behind = mix(colour(screen),colour(uv+ray*.035),under);
-        gl_FragColor = vec4(mix(behind,wing,here),coverage);
+        // Supply premultiplied pixels to the compositor, including the soft rim.
+        // Clamp highlights before weighting so no channel can exceed alpha.
+        vec3 rgb = clamp(mix(behind,wing,here),0.,1.);
+        gl_FragColor = vec4(rgb * coverage,coverage);
       }`)
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
