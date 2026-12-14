@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <link rel="icon" href="../../icon.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b101e'/%3E%3Cpath d='M5 14v4m5-9v14m6-20v26m6-20v14m5-9v4' stroke='%23ff6153' stroke-width='3'/%3E%3C/svg%3E">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b101e">
@@ -9,8 +9,8 @@
   <meta name="description" content="Nora Weiss spricht über Sprache, die in unsicheren Zeiten Orientierung gibt. Eine interaktive, fiktive Bühnenszene von hoeger.dev.">
   <title>STIMME. · Keynotes mit Nora Weiss</title>
   <link rel="preload" href="bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stimme.css?v=2">
-  <script defer src="stimme.js?v=2"></script>
+  <link rel="stylesheet" href="stimme.css?v=4">
+  <script defer src="stimme.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#themen" data-en="Skip to talks">Direkt zu den Vorträgen</a>
@@ -18,7 +18,7 @@
   <section class="film" aria-labelledby="headline">
     <div class="stage">
       <div class="theatre" aria-hidden="true">
-        <video playsinline muted preload="metadata" poster="buehne.jpg" src="perspektive.mp4"></video>
+        <video playsinline muted preload="metadata" poster="buehne.jpg"></video>
         <img class="front" src="stimme.webp" alt="" fetchpriority="low">
         <div class="lighting"></div>
       </div>
@@ -28,7 +28,10 @@
             <path d="M3 19v6M10 12v20M17 6v32M24 13v18M31 3v38M38 10v24M45 18v8"/>
           </svg>STIMME<span>.</span>
         </a>
-        <div class="links"><button type="button" class="lang" lang="en" aria-label="Switch to English">EN</button>
+        <div class="links"><button type="button" class="listen" aria-pressed="true" aria-label="Ton">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="emit" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/>
+          </svg></button><button type="button" class="cc" aria-pressed="false" aria-label="CC · Untertitel">CC</button><button type="button" class="lang" lang="en" aria-label="Switch to English">EN</button>
           <a href="#themen" data-en="Talks">Vorträge</a></div>
       </header>
       <div class="intro">
@@ -43,18 +46,25 @@
             <circle cx="49" cy="30" r="20" fill="#ff594d"/>
             <path class="triangle" d="M44 21 58 30 44 39Z" fill="#0c101b"/>
             <path class="bars" d="M44 23v14M54 23v14" stroke="#0c101b" stroke-width="4"/>
-          </svg><span data-en="Play the scene">Szene starten</span>
+          </svg><span data-en="Listen to Nora">Nora hören</span>
         </button>
-        <span class="hint" data-en="or scroll at your own pace">oder selbst scrollen</span>
+        <span class="hint" data-en="or scroll silently">oder lautlos scrollen</span>
       </div>
+      <p class="subtitle" hidden aria-hidden="true"></p>
       <nav class="cues" id="film-progress" aria-label="Szenen">
         <button data-at="0" aria-current="step"><b>01</b><span data-en="The stage">Die Bühne</span></button>
         <button data-at=".58"><b>02</b><span data-en="The room">Der Saal</span></button>
         <button data-at="1"><b>03</b><span data-en="The moment">Der Moment</span></button>
       </nav>
-      <p class="sr" data-en="A silent camera moves past Nora, across the auditorium and towards one listener in the audience.">Die Kamera gleitet an Nora vorbei, durch den Saal bis zu einer einzelnen Zuhörerin. Die Szene ist ohne Ton.</p>
+      <p class="sr" data-en="Play to hear Nora speak. The camera passes Nora, crosses the room and stops at a listener who smiles. A transcript follows.">Die Kamera gleitet an Nora vorbei, durch den Saal bis zu einer einzelnen Zuhörerin. Sie lächelt. Mit dem Start hörst du Nora. Der Wortlaut steht unter dem Film.</p>
     </div>
   </section>
+  <div class="speech">
+    <audio controls preload="none" hidden></audio>
+    <details><summary data-en="Read the keynote excerpt">Sprechtext lesen</summary>
+      <p data-en="When was the last time someone really listened to you? I mean that moment when you pause, halfway through a sentence. And they wait. Because they want to hear how your sentence ends.">Wann hat dir zuletzt jemand wirklich zugehört? Ich meine den Moment, in dem du mitten im Satz innehältst. Und der andere wartet. Weil er hören will, wie dein Satz zu Ende geht.</p>
+    </details>
+  </div>
   <section id="themen" aria-labelledby="selector" tabindex="-1">
     <div class="section-label"><span data-en="Keynotes by Nora Weiss">Vorträge von Nora Weiss</span><span data-en="Topic finder">Themenfinder</span></div>
     <div class="editorial">

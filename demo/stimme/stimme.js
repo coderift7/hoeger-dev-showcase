@@ -4,6 +4,22 @@ const all = selector => [...document.querySelectorAll(selector)]
 const film = get('.film')
 const stage = get('.stage')
 const video = get('video')
+const listen = get('.listen')
+const cc = get('.cc')
+const subtitle = get('.subtitle')
+const narration = get('.speech audio')
+let withSound = true
+let showText = false
+const lines = [
+  [[.47,3.8,'Wann hat dir zuletzt jemand wirklich zugehört?'],[5.28,6.78,'Ich meine den Moment,'],[6.78,9.23,'in dem du mitten im Satz innehältst.'],[10.37,12.32,'Und der andere wartet.'],[14.23,17.45,'Weil er hören will, wie dein Satz zu Ende geht.']],
+  [[.4,4.35,'When was the last time someone really listened to you?'],[5.2,7.29,'I mean that moment when you pause,'],[7.29,9.5,'halfway through a sentence.'],[10.56,12.4,'And they wait.'],[14.16,17.68,'Because they want to hear how your sentence ends.']]
+]
+function renderCaptions() {
+  const cue=showText && (playing || manualPause) && lines[Number(english)].find(([a,b])=>video.currentTime>=a && video.currentTime<b)
+  const text=cue?cue[2]:''
+  if(subtitle.textContent!==text)subtitle.textContent=text
+  subtitle.hidden=!text
+}
 const audience = get('.front')
 const playback = get('.playback')
 const play = get('.play')
@@ -62,7 +78,16 @@ function selectTopic(index) {
 }
 choice.forEach((b,i)=>b.onclick=()=>selectTopic(i))
 function setLang(en) {
+  if(playing)stop(true)
+  narration.pause()
   english = en
+  listen.setAttribute('aria-label',en?'Sound':'Ton')
+  cc.setAttribute('aria-label',en?'CC · Captions':'CC · Untertitel')
+  narration.setAttribute('aria-label',en?'Listen to Nora':'Nora hören')
+  const stem=en?'nora-en':'nora-de'
+  narration.src=stem+'.m4a'
+  video.muted=true
+  video.src=stem+'.mp4'
   document.documentElement.lang = english?'en':'de'
   document.title=english?'STIMME. · Keynotes with Nora Weiss':'STIMME. · Keynotes mit Nora Weiss'
   lang.textContent=english?'DE':'EN'
@@ -88,6 +113,7 @@ function stop(retain=false) {
   playing=false
   manualPause=retain
   video.pause()
+  video.muted=true
   paint()
 }
 function seek() {
@@ -95,6 +121,7 @@ function seek() {
     video.currentTime=desired
 }
 function paint(){
+  renderCaptions()
   position=still.matches?0:clamp(scrollY/length)
   if(video.duration && !playing){
     desired=position*(video.duration-1/48)
@@ -108,26 +135,42 @@ function paint(){
   audience.style.transform='translate3d(0,'+ease(0,.15,position)*40+'%,0) scale('+(1+position*.95)+')'
   audience.style.opacity = 1-ease(0,.115,position)
   // Keep Nora in portrait framing until the camera passes her shoulder.
-  const focalX = 70 - 19*ease(.24,.47,position) - 13*ease(.47,.65,position) + 15*ease(.68,.81,position) - 3*ease(.85,1,position)
+  const cut=97/457
+  const shot=position<cut ? position : Math.max(position,216/457+(position-cut)*.5)
+  const focalX = 70 - 19*ease(.24,.47,shot) - 13*ease(.47,.65,shot) + 15*ease(.68,.81,shot) - 3*ease(.85,1,shot)
   video.style.objectPosition=focalX+'% center'
   playback.hidden=!playing && position>.075 && (!manualPause || position>.995)
-  const next=playing?'Pause':position>.005?(english?'Resume':'Fortsetzen'):(english?'Play the scene':'Szene starten')
+  const next=playing?'Pause':position>.005?(english?'Resume':'Fortsetzen'):(withSound?(english?'Listen to Nora':'Nora hören'):(english?'Play silently':'Ohne Ton starten'))
   if(playLabel.textContent!==next)playLabel.textContent=next
   get('.hint').hidden=playing||position>.005
-  const i=position<.33?0:position<.73?1:2
+  const i=position<cut?0:position<.73?1:2
   cues.forEach((el,k)=>{
-    const segment=[0,.33,.73,1]
+    const segment=[0,cut,.73,1]
     el.style.setProperty('--pct',(100*clamp((position-segment[k])/(segment[k+1]-segment[k])))+'%')
     if(k===i)el.setAttribute('aria-current','step')
     else el.removeAttribute('aria-current')
   })
 }
+listen.onclick=()=>{
+  withSound=!withSound
+  listen.setAttribute('aria-pressed',String(withSound))
+  video.muted=!playing || !withSound
+  paint()
+}
+cc.onclick=()=>{
+  showText=!showText
+  cc.setAttribute('aria-pressed',String(showText))
+  renderCaptions()
+}
 function measure(){
+  narration.hidden=!still.matches && !video.error
+  if(narration.hidden)narration.pause()
   length=Math.max(film.offsetHeight-stage.offsetHeight,1)
   paint()
 }
 function tick(){
   if(!playing)return
+  renderCaptions()
   if(video.duration)scrollTo(0,Math.round(length*clamp(video.currentTime/(video.duration-1/48))))
   raf=requestAnimationFrame(tick)
 }
@@ -140,6 +183,8 @@ play.onclick=async()=>{
     desired = position*(video.duration-1/48)
     if(video.seeking || Math.abs(video.currentTime-desired)>.009) video.currentTime=desired
   }
+  narration.pause()
+  video.muted=!withSound
   playing=true
   manualPause=false
   paint()
@@ -156,21 +201,27 @@ function chooseScene(i){
 }
 cues.forEach((b,i)=>b.onclick=()=>chooseScene(i))
 video.onended=()=>{if(playing){scrollTo(0,length);stop()}}
-video.onloadedmetadata=measure
+video.onloadedmetadata=()=>{
+  // A language switch can recover from a failed video source.
+  film.classList.remove('still')
+  measure()
+}
 video.onseeked=seek
 video.onerror=()=>{
   stop()
   film.classList.add('still')
+  narration.hidden=false
 }
-document.addEventListener('visibilitychange',()=>{if(playing && document.hidden)stop(true)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing)stop(true);narration.pause()}})
 for(const event of ['pointerdown','touchstart','wheel']){
   window.addEventListener(event,e=>{
-    if(playing && !(play.contains(e.target) || lang.contains(e.target)))stop(true)
+    if(playing && !(play.contains(e.target) || get('.links').contains(e.target)))stop(true)
   },{passive:true})
 }
 window.addEventListener('keydown',e=>{
-  if(playing && ['Escape','PageUp','PageDown','ArrowDown','ArrowUp','Home','End','Tab'].includes(e.key))stop(true)
+  if(playing && (['Escape','PageUp','PageDown','ArrowDown','ArrowUp','Home','End'].includes(e.key) || (e.key===' ' && !e.target.closest('button'))))stop(true)
 })
+document.addEventListener('focusin',e=>{if(playing&&!stage.contains(e.target))stop(true)})
 window.addEventListener('scroll',paint,{passive:true})
 window.addEventListener('resize',measure)
 still.onchange=()=>{stop();measure()}
