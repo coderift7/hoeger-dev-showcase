@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101214">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Mit Jonas Brandt vom ersten Gespräch zum persönlichen Krafttraining. Eine interaktive Konzeptseite von Michael Höger.">
+<title>HEBELWERK — Personal Training mit Jonas Brandt · Konzept</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff703b' d='M6 4h7v9h6V4h7v24h-7v-9h-6v9H6z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Anton;src:url(anton.woff2);font-display:swap}
+@font-face{font-family:Bric;src:url(bricolage-latin.woff2);font-weight:400 800;font-display:swap}
+@font-face{font-family:Jet;src:url(jetbrains-mono-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--accent:#ff703b;--paper:#f5f3ed;--ink:#101214;--pad:5.4vw;--bar:clamp(68px,10svh,93px);color-scheme:dark;scroll-padding-top:var(--bar)}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.45 Bric,Arial,sans-serif}
+a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;top:-150px;left:1em;padding:12px;background:black;z-index:8}
+.skip:focus{top:12px}
+header,.brand,nav,.topRight,.language,.eyebrow,.cta,.steps,footer,dl,#rotate{display:flex;align-items:center}
+header{height:var(--bar);position:fixed;inset:0 0 auto;z-index:5;justify-content:space-between;padding:0 var(--pad);background:linear-gradient(#0b0c0eed,#0b0c0e80,transparent)}
+.brand{font:400 clamp(22px,1.9vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:.015em;gap:.45em}
+.brand svg{height:1.04em;color:var(--accent);transform:skew(-9deg)}
+nav,.topRight{gap:3vw;font-weight:600}
+nav a,.language button,.trial{display:grid;place-items:center;min-height:44px}
+.language button{font:14px Jet,monospace;width:38px;color:#b9bec5}
+.language button[aria-pressed=true],nav a:hover,footer a:hover,.eyebrow i,em,small{color:var(--accent)}
+.trial{border:1px solid #ffffff85;padding:0 1.4em;border-radius:4px}
+.trial:hover,.goals button:hover{border-color:var(--accent)}
+#story{height:440svh;min-height:2750px;position:relative}
+.stage{height:100svh;min-height:600px;position:sticky;top:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 55%,#343b43 0%,#191e22 32%,#101214 68%,#0d0e10)}
+.art{position:absolute;right:0;top:0;width:66%;height:100%;z-index:-1;touch-action:pan-y;cursor:grab}
+.art:active{cursor:grabbing}
+canvas,.poster,.glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.poster{object-fit:contain}
+.glow{background:radial-gradient(ellipse 52% 38% at 73% 58%,#fb6a2b47,transparent 90%)}
+.stage:after{content:'';position:absolute;inset:0;z-index:-2;opacity:.35;background:linear-gradient(112deg,transparent 42%,#c9dded14 56%,transparent 66%),linear-gradient(112deg,transparent 54%,#d1e6ff10 65%,transparent 70%)}
+.copy{position:absolute;left:var(--pad);top:49%;transform:translateY(-50%);pointer-events:none;width:39%}
+.copy button{pointer-events:auto}
+.eyebrow,#rotate,.meter,figcaption,.steps small,dialog small{font:500 clamp(12px,.9vw,16px)/1.4 Jet,monospace;text-transform:uppercase;letter-spacing:.07em}
+.eyebrow{gap:12px}
+.eyebrow i{width:26px;height:3px;background:currentColor}
+h1,h2,dt,.meter span{font:400 min(7.7vw,12svh)/1.01 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.012em}
+h1,h2{margin:.23em 0}
+em{font-style:normal}
+p{font-size:clamp(17px,1.36vw,24px);max-width:37ch;color:#d0d3d5;line-height:1.46}
+.cta{font-weight:700;gap:2.2em;justify-content:space-between;margin-top:clamp(17px,3.2svh,42px);padding:0 1.35em;min-height:clamp(50px,6.8svh,68px);font-size:clamp(16px,1.15vw,22px);background:var(--accent);border-radius:4px;color:#101214}
+.cta b{font:24px/1 Arial}
+.cta:hover{background:#ff9367}
+.meter{position:absolute;right:var(--pad);top:16%;font-size:14px;letter-spacing:.02em;pointer-events:none}
+.meter span{font-size:clamp(35px,4vw,70px)}
+#rotate{position:absolute;right:var(--pad);bottom:16%;gap:12px;font-size:12px;letter-spacing:.04em}
+#rotate button{border:1px solid #ffffff6b;border-radius:50%;font:24px/1 Arial;width:44px;height:44px}
+#rotate button:hover{color:var(--accent);border-color:currentColor}
+.rail{position:absolute;inset:auto var(--pad) 2.6svh}
+.ticks{height:10px;background:repeating-linear-gradient(90deg,#ffffff57 0 1px,transparent 1px .8%);mask-image:linear-gradient(to bottom,#000,transparent)}
+.steps{border-top:1px solid #ffffff45;position:relative}
+.steps button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:20%;font-size:clamp(15px,1.15vw,22px);min-height:52px;color:#bdc3ca}
+.steps button:before{content:'';position:absolute;top:-2px;height:3px;left:0;right:0}
+.steps button[aria-pressed=true]:before,.steps button:hover:before{background:var(--accent)}
+.steps button[aria-pressed=true]{color:white;font-weight:700}
+.steps button:not([aria-pressed=true]) small{color:#a7aeb7}
+#coach{display:grid;grid-template-columns:45% 1fr;gap:8vw;align-items:center;padding:9vw var(--pad);background:#1b1e20}
+figure{position:relative}
+figure img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:4/4.7;filter:saturate(.6)}
+figcaption{position:absolute;bottom:0;left:0;background:#101214;padding:10px 16px}
+dl{border-block:1px solid #ffffff40;justify-content:space-between;margin-block:30px;padding:24px 0;gap:8px}
+dt{font-size:clamp(28px,3.5vw,60px)}
+dd{margin-top:8px;color:#d7d9de}
+footer{padding:42px var(--pad);flex-wrap:wrap;gap:22px;font-size:15px}
+footer span{margin-right:auto;color:#c3c6c9}
+footer a{text-decoration:underline;text-underline-offset:5px}
+dialog{background:#191c1f;color:var(--paper);border:1px solid #535455;max-width:min(550px,94%);padding:clamp(22px,4vw,45px);border-radius:8px}
+dialog::backdrop{background:#050607d9}
+dialog form{text-align:right;margin-bottom:1em}
+.close{min-height:44px}
+dialog h2{font-size:clamp(46px,6vw,78px)}
+.goals{display:flex;gap:9px;flex-wrap:wrap}
+.goals button{min-height:46px;padding:9px 13px;border:1px solid #898b90;border-radius:4px}
+.goals [aria-pressed=true]{color:var(--ink);background:var(--accent);border-color:var(--accent)}
+dialog p{margin-block:18px;min-height:5em}
+dialog small{font-size:12px}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:850px) and (orientation:portrait), (max-width:680px){
+ :root{--bar:64px;--pad:5vw}
+ .topRight{gap:8px}
+ nav,.trial{display:none}
+ .brand{font-size:23px}
+ .stage{min-height:700px}
+ #story{min-height:3100px}
+ .art{width:100%;height:44%;top:44%}
+ .copy{width:90%;top:calc(var(--bar) + 1.5svh);transform:none}
+ .eyebrow{font-size:11px;gap:8px}
+ .eyebrow i{width:18px}
+ h1{font-size:clamp(41px,min(12.1vw,6.3svh),72px);line-height:1.03;margin:.24em 0;letter-spacing:-.004em}
+ .copy p{font-size:clamp(15px,1.95svh,20px);line-height:1.35;max-width:40ch}
+ .cta{font-size:15px;min-height:44px;margin-top:14px;gap:20px}
+ .art{top:47%;height:40%}
+ .meter{top:49%;font-size:11px}
+ .meter span{font-size:30px}
+ .rail{bottom:1.5svh}
+ .steps button{font-size:clamp(11px,2.95vw,16px);flex-direction:column;gap:2px;min-height:52px}
+ .steps small{font-size:11px}
+ #rotate{bottom:11%;gap:8px}
+ #rotate span{display:none}
+ .ticks{height:6px}
+ #coach{grid-template-columns:1fr;padding-block:60px;gap:36px}
+ h2{font-size:14vw}
+ dd{font-size:14px}
+ footer{gap:18px;align-items:start;flex-direction:column}
+}
+@media(max-height:700px) and (min-width:681px) and (orientation:landscape){
+ .stage{min-height:535px}
+ .copy p{font-size:15px}
+ h1{font-size:min(7vw,10svh)}
+ .rail{bottom:6px}
+}
+@media(max-width:360px){h1{font-size:38px}.steps button{font-size:10px}.art{top:49%}}
+@media(prefers-reduced-motion:reduce),(max-height:610px),(max-width:680px) and (max-height:700px){
+ #story{height:auto;min-height:0}
+ .stage{position:relative}
+}
+.cover{position:absolute;inset:0;z-index:-1;background:#0d0e10;pointer-events:none}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:67% 30%}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,12,.77),transparent 58%),linear-gradient(0deg,#090b0e 0%,transparent 24%)}
+.art{opacity:0}
+.stage.intro .art{cursor:auto;pointer-events:none}
+.stage.intro .copy{width:42%}
+.stage.intro .copy p{max-width:34ch}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .cover img{height:60%;object-position:75% 22%}
+ .cover:after{background:linear-gradient(to top,#0d0e10 41%,transparent 67%),linear-gradient(to bottom,#090b0ea6,transparent 23%)}
+ .stage.intro .copy{top:auto;bottom:13%;width:90%}
+ .stage.intro h1{font-size:min(13.6vw,7.2svh)}
+}
+.stage:not(.intro) .copy{width:33%}
+.stage:not(.intro) h1{font-size:min(6.45vw,11.3svh);line-height:1.08}
+.stage.intro h1{line-height:1.075}
+.stage:not(.intro) .art{mask-image:linear-gradient(to right,transparent 1%,black 13%)}
+.trial,.language{background:#0b0c0e8a;border-radius:4px}
+#rotate{background:#10121480;border-radius:32px}
+@media(min-width:851px) and (max-height:740px){
+ .stage.intro h1{font-size:min(7vw,10.6svh)}
+ .stage.intro .copy{top:48%}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .stage:not(.intro) .copy{width:90%}
+ .stage:not(.intro) h1{font-size:min(11.9vw,6.1svh)}
+ .stage:not(.intro) .art{mask-image:linear-gradient(transparent,black 10%,black 92%,transparent)}
+ .stage.intro h1{font-size:min(13.2vw,6.8svh)}
+ .stage.intro .copy p{font-size:clamp(15px,1.95svh,19px)}
+ .steps button{font-size:clamp(11px,3vw,17px)}
+}
+@media(max-height:610px) and (orientation:landscape) and (min-width:681px){
+ .stage{min-height:510px}
+ h1,.stage.intro h1,.stage:not(.intro) h1{font-size:clamp(38px,6.1vw,54px)}
+}
+.demo{font:500 11px Jet,monospace;letter-spacing:.055em;text-transform:uppercase;background:#0a0c0dc9;color:#eee;border:1px solid #ffffff5e;padding:.25em .48em;border-radius:3px}
+@media(min-width:681px) and (max-width:945px){.demo{display:none}}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .demo{display:inline-block;font-size:10px}
+ .stage:not(.intro) .copy{width:90%}
+}
+@media(max-width:360px){.brand{font-size:20px;gap:7px}.demo{font-size:9px}}
+@media(max-height:700px) and (max-width:680px){.stage:not(.intro) .copy p{font-size:14px}.stage:not(.intro) h1{font-size:min(10vw,38px)}}
+@media(max-height:610px) and (orientation:landscape) and (min-width:681px){
+ .stage:not(.intro) h1{font-size:min(5.8vw,48px)}
+}
+header{background:#101214}#week{background:#f3efe6;color:#141617;padding:clamp(54px,7vw,125px) var(--pad);display:grid;grid-template-columns:45% 1fr;gap:5vw;align-items:center}
+#week h2{font-size:clamp(43px,6.4vw,112px);line-height:1.07}
+#week em,#week i{color:#b43c0d}
+#week p{color:#363736}
+#week button:focus-visible{outline:3px solid #954000}
+#ticket{background:#151718;color:white;padding:clamp(16px,3vw,52px);box-shadow:0 12px 30px #271a121a;position:relative}
+#ticket:before{content:"";display:block;width:100%;height:6px;position:absolute;top:0;left:0;background:repeating-linear-gradient(120deg,var(--accent) 0 8px,transparent 8px 13px)}
+#ticket button:focus-visible{outline-color:white}
+#days,#hours{display:flex;gap:5px;margin:12px 0 22px}
+#ticket button:not(.cta){border:1px solid #797b79;flex:1;min-height:48px;font-weight:700}
+#ticket button[aria-pressed=true]{color:#111;background:var(--accent)}
+#ticket .label{font:13px Jet,monospace;text-transform:uppercase;letter-spacing:.07em;color:#d9d9d5}
+#receipt{border-top:1px dashed #aaa;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#total{font:clamp(26px,3.2vw,56px) Anton;color:var(--accent);white-space:nowrap}
+#ticket .cta{width:100%;margin-top:16px}
+#choice{font-weight:700;color:white;margin:10px 0}
+#ticket small{display:block;color:#ccc;margin-top:12px}
+.trial{background:var(--paper);color:#171717;font-weight:700}
+@media(max-width:900px){#week{grid-template-columns:1fr}#week h2{font-size:min(12vw,76px)}#ticket{margin-top:10px}#days,#hours{font-size:14px}#week .cta{gap:6px;padding:0 12px}}
+@media(max-width:1080px){nav a[href="#week"]{display:none}}
+</style>
+<noscript><style>#next,.steps,.trial,.language,[data-open],.rail{display:none}#story{height:auto;min-height:0}</style></noscript></head>
+<body>
+<a class="skip" href="#coach">Zum Trainer</a>
+<header>
+ <a class="brand" href="#start">
+ <svg viewBox="0 0 52 38" aria-hidden="true"><path fill="currentColor" d="M1 8h6v22H1zM10 1h9v14h14V1h9v36h-9V23H19v14h-9zM45 8h6v22h-6z"/></svg>HEBELWERK <span class="demo">Demo</span></a>
+ <nav aria-label="Hauptmenü"><a href="#start" data-de="Training" data-en="Training">Training</a><a href="#week" data-de="Wochenplan" data-en="Weekly plan">Wochenplan</a><a href="#coach" data-de="Dein Coach" data-en="Your coach">Dein Coach</a></nav>
+ <div class="topRight"><div class="language" role="group" aria-label="Sprache"><button lang="de" aria-pressed="true">DE</button><button lang="en" aria-pressed="false">EN</button></div><button class="trial" data-open data-de="Probetraining" data-en="Trial session">Probetraining</button></div>
+</header>
+<main id="start">
+<section id="story" aria-label="Dein Weg zum Training">
+<div class="stage intro">
+ <div class="cover"><img src="chalk.webp" srcset="chalk-1200.webp 1200w, chalk.webp 2720w" sizes="(max-width: 700px) 100vw, 100vw" alt="" fetchpriority="high"></div><div class="art"><div class="glow"></div><img class="poster" alt="" src="poster.webp" fetchpriority="low"><canvas aria-hidden="true"></canvas></div>
+ <canvas id="dust" aria-hidden="true" width="1200" height="700"></canvas><div class="copy" aria-live="polite" aria-atomic="true">
+  <div class="eyebrow"><i></i><span id="label">Personal Training · Jonas Brandt</span></div>
+  <h1 id="headline">Stärker.<br>Scheibe für<br><em>Scheibe.</em></h1>
+  <p id="desc">Dein Einstieg ins Krafttraining. Mit Jonas an deiner Seite und einem Plan, der in deinen Alltag passt.</p>
+  <noscript><a class="cta" href="#coach">Jonas kennenlernen ↓</a></noscript><button id="next" class="cta"><span>Training entdecken</span><b aria-hidden="true">↓</b></button>
+ </div>
+ <div hidden class="meter" aria-hidden="true"><span id="kg">20</span> KG</div>
+ <div hidden id="rotate"><button data-turn="-1" aria-label="Nach links drehen">↶</button><span data-de="Ansicht drehen" data-en="Rotate view">Ansicht drehen</span><button data-turn="1" aria-label="Nach rechts drehen">↷</button></div>
+ <div class="rail"><div class="ticks"></div><div class="steps" role="group" aria-label="Trainingsschritte">
+  <button aria-pressed="true"><small>01</small><span data-de="Einstieg" data-en="Start">Einstieg</span></button>
+  <button aria-pressed="false"><small>02</small><span data-de="Gespräch" data-en="Meet">Gespräch</span></button>
+  <button aria-pressed="false"><small>03</small><span data-de="Plan" data-en="Plan">Plan</span></button>
+  <button aria-pressed="false"><small>04</small><span data-de="Training" data-en="Training">Training</span></button>
+  <button aria-pressed="false"><small>05</small><span data-de="Fortschritt" data-en="Progress">Fortschritt</span></button>
+ </div></div>
+</div>
+</section>
+<section id="week" aria-labelledby="weektitle">
+<div><div class="eyebrow"><i></i><span data-de="Deine Woche · 45 Minuten je Einheit" data-en="Your week · 45 minutes per session">Deine Woche · 45 Minuten je Einheit</span></div>
+<h2 id="weektitle"><span data-de="Wann hast du" data-en="When are you">Wann hast du</span><br><em data-de="Zeit für dich?" data-en="free to train?">Zeit für dich?</em></h2>
+<p data-de="Wähle die Tage, die in deinen Alltag passen. Im Probetraining schauen wir gemeinsam, welche Übungen dich deinem Ziel näherbringen." data-en="Choose the days that suit your routine. During your trial session we’ll find the exercises that fit your goal."></p></div>
+<div id="ticket">
+<div class="label" id="daylabel" data-de="01 / Deine Trainingstage" data-en="01 / Training days"></div>
+<div id="days" role="group" aria-labelledby="daylabel"></div>
+<div class="label" id="hourlabel" data-de="02 / Am liebsten" data-en="02 / Preferred time"></div>
+<div id="hours" role="group" aria-labelledby="hourlabel"></div>
+<div id="receipt" aria-live="polite"><span id="summary"></span><span id="total"></span></div>
+<button class="cta" id="preview"><span data-de="Probetraining planen" data-en="Plan my trial session"></span><b>↗</b></button>
+<small data-de="Beispielwoche · Keine Buchung oder Datenübermittlung" data-en="Sample week · No booking or data sent"></small></div>
+</section>
+<section id="coach" tabindex="-1">
+ <figure><img src="trainer.jpg" alt="Jonas Brandt im Studio" width="1122" height="1402" loading="lazy"><figcaption data-de="Jonas Brandt · Fiktiver Trainer" data-en="Jonas Brandt · Fictional trainer">Jonas Brandt · Fiktiver Trainer</figcaption></figure>
+ <div><div class="eyebrow"><i></i><span data-de="Dein Coach" data-en="Your coach">Dein Coach</span></div>
+ <h2>Jonas<br>Brandt<em>.</em></h2>
+ <p data-de="Ich helfe dir, Krafttraining in deine Woche einzubauen. Wir üben die Bewegungen zusammen. Wenn es im Alltag eng wird, passen wir deinen Plan an." data-en="I help you fit strength training into your week. We practise each movement together. When life gets busy, we adjust your plan.">Ich helfe dir, Krafttraining in deine Woche einzubauen. Wir üben die Bewegungen zusammen. Wenn es im Alltag eng wird, passen wir deinen Plan an.</p>
+ <dl><div><dt>1:1</dt><dd data-de="Betreuung" data-en="Coaching">Betreuung</dd></div><div><dt>45 <em>min</em></dt><dd data-de="Pro Einheit" data-en="Per session">Pro Einheit</dd></div><div><dt>12</dt><dd data-de="Jahre Erfahrung" data-en="Years coaching">Jahre Erfahrung</dd></div></dl>
+ <button class="cta" data-open><span data-de="Probetraining planen" data-en="Plan a trial session">Probetraining planen</span><b aria-hidden="true">↗</b></button></div>
+</section>
+</main>
+<footer><span data-de="Konzept von Michael Höger · Fiktive Marke und Person" data-en="Concept by Michael Höger · Fictional brand and trainer">Konzept von Michael Höger · Fiktive Marke und Person</span><a id="work" href="https://hoeger.dev/fuer-fitness/" data-de="So eine Website anfragen ↗" data-en="Request a site like this ↗">So eine Website anfragen ↗</a><a id="legal" href="https://hoeger.dev/impressum/" data-de="Impressum" data-en="Legal notice">Impressum</a><a href="https://hoeger.dev/datenschutz/" data-de="Datenschutz" data-en="Privacy (German)">Datenschutz</a></footer>
+<dialog aria-labelledby="dialogTitle">
+ <form method="dialog"><button class="close" value="close" data-de="Schließen ×" data-en="Close ×">Schließen ×</button></form>
+ <div class="eyebrow"><i></i><span data-de="Probetraining · Demo" data-en="Trial session · Demo">Probetraining · Demo</span></div>
+ <h2 id="dialogTitle" data-de="Dein Ziel?" data-en="Your goal?">Dein Ziel?</h2>
+ <div id="choice"></div><div class="goals"><button data-de="Anfangen" data-en="Get started">Anfangen</button><button data-de="Wiedereinstieg" data-en="Start again">Wiedereinstieg</button><button data-de="Stärker werden" data-en="Get stronger">Stärker werden</button></div>
+ <p id="plan" aria-live="polite"></p>
+ <small data-de="Nur zur Vorschau. Es wird kein Termin gebucht und nichts verschickt." data-en="Preview only. No booking is made and nothing is sent.">Nur zur Vorschau. Es wird kein Termin gebucht und nichts verschickt.</small>
+</dialog>
+<script>(()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const stage=q('.stage'),story=q('#story'),art=q('.art'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height:610px), (max-width:680px) and (max-height:700px)');
+const simple=()=>reduce.matches||short.matches;
+const steps=all('.steps button'),goals=all('.goals button');
+const lang=new URL(location.href).searchParams.get('lang');
+let en=lang==='en',active=-1,goal=0,progress=0,ready=false,turn=0;
+const copy=[
+[
+ ['Personal Training · Jonas Brandt','Stärker.|Scheibe für|Scheibe.','Dein Einstieg ins Krafttraining. Mit Jonas an deiner Seite und einem Plan, der in deinen Alltag passt.','Training entdecken'],
+ ['02 / Kennenlernen','Wo stehst|du heute?','Beim ersten Gespräch geht es um dich. Was fällt dir schwer? Was möchtest du im Alltag leichter schaffen?','Zum Trainingsplan'],
+ ['03 / Dein Plan','Deine Woche.|Dein Plan.','Zwei freie Abende? Nur die Mittagspause? Wir legen fest, wann du trainierst und welche Übungen dich weiterbringen.','Zur ersten Einheit'],
+ ['04 / Gemeinsam trainieren','Sauber|heben.','Ich zeige dir den Griff und achte auf deine Bewegung. Erst wenn die Technik sitzt, kommt Gewicht dazu.','Fortschritt ansehen'],
+ ['05 / Fortschritt','Dein Tempo.|Deine Kraft.','Eine Wiederholung mehr oder ein sicherer Griff. Wir halten fest, was besser wird. Die Kilos hier sind nur ein Beispiel.','Jonas kennenlernen']
+],[
+ ['Personal training · Jonas Brandt','Stronger.|Plate by|plate.','Start strength training with Jonas by your side and a plan that fits your life.','Explore training'],
+ ['02 / Getting to know you','Where are|you now?','We start with a conversation. What feels difficult today? What would you like to find easier in daily life?','See the plan'],
+ ['03 / Your plan','Your week.|Your plan.','Two free evenings? Just a lunch break? We choose a time that works and exercises that bring you closer to your goal.','First session'],
+ ['04 / Training together','Every rep|counts.','I show you how to grip the bar and watch how you move. We add weight once the movement feels right.','See progress'],
+ ['05 / Progress','Your pace.|Your strength.','One more rep or a steadier grip. We track what gets easier. The weights shown here are just an example.','Meet Jonas']
+]];
+const plans=[['Wir beginnen mit einer Kniebeuge ohne Gewicht. Du lernst die Bewegung kennen und wir planen deine erste Woche.','Wir probieren vertraute Übungen mit wenig Gewicht aus und finden einen guten Rhythmus für deinen Neustart.','Du zeigst mir eine Übung, bei der du feststeckst. Wir überprüfen die Technik und legen den nächsten Schritt fest.'],['We start with a bodyweight squat. You learn the movement and we plan your first week.','We revisit familiar exercises with light weights and find a rhythm that suits you.','Show me an exercise where you feel stuck. We review your technique and plan your next step.']];
+function select(i){
+ goal=i;
+ goals.forEach((g,k)=>g.setAttribute('aria-pressed',String(i===k)));
+ q('#plan').textContent=plans[+en][i];
+}
+function show(index){
+ active=index;
+ stage.classList.toggle('intro',!index);
+ const [label,title,body,action]=copy[+en][index];
+ q('#label').textContent=label;
+ const lines=title.split('|'),last=lines.pop();
+ q('h1').innerHTML=lines.join('<br>')+'<br><em>'+last+'</em>';
+ q('#desc').textContent=body;
+ q('#next span').textContent=action;
+ steps.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ q('#rotate').hidden=!index||!ready;
+ q('.meter').hidden=!index||!ready;
+}
+function language(english){
+ en=english;
+ document.documentElement.lang=en?'en':'de';
+ document.title=en?'HEBELWERK — Personal training with Jonas Brandt · Concept':'HEBELWERK — Personal Training mit Jonas Brandt · Konzept';
+ all('[data-en]').forEach(n=>n.textContent=n.dataset[en?'en':'de']);
+ all('.language button').forEach(n=>n.setAttribute('aria-pressed',String(n.lang===document.documentElement.lang)));
+ q('.skip').textContent=en?'Skip to coach':'Zum Trainer';
+ q('#coach img').alt=en?'Jonas Brandt in the gym':'Jonas Brandt im Studio';
+ q('#legal').href=en?'https://hoeger.dev/en/impressum/':'https://hoeger.dev/impressum/';
+ q('#work').href='https://hoeger.dev/'+(en?'en/':'')+'fuer-fitness/';
+ for(const [sel,de,eng] of [['nav','Hauptmenü','Main menu'],['.language','Sprache','Language'],['#story','Dein Weg zum Training','Your training journey'],['.steps','Trainingsschritte','Training steps'],['[data-turn="-1"]','Nach links drehen','Rotate left'],['[data-turn="1"]','Nach rechts drehen','Rotate right']])q(sel).setAttribute('aria-label',en?eng:de);
+ show(Math.max(active,0));select(goal);updateWeek();
+}
+const clamp=v=>Math.min(1,Math.max(0,v));
+let requested=false;
+function prepare(){
+ if(requested)return;
+ requested=true;
+ const script=document.createElement('script');
+ script.src='scene.js';
+ document.head.appendChild(script);
+}
+function paint(value){
+ progress=Math.max(0,Math.min(4,value));
+ if(progress>0)prepare();
+ const index=Math.round(progress);
+ if(index!==active){
+  show(index);
+  if(!simple())q('.copy').animate([{opacity:.42,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:280,easing:'ease-out'});
+ }
+ const dust=q('#dust')
+ if(dust&&!reduce.matches){
+ const c=dust.getContext('2d')
+ c.clearRect(0,0,1200,700)
+ const u=clamp(progress/.75)
+ for(let n=1;n<415;n++){
+ const a=n*2.4,r=(n%57)*(.8+u*7)
+ c.fillStyle='rgba(255,230,202,'+(1-u)*.74+')'
+ c.beginPath();c.arc(570+Math.cos(a)*r,451+Math.sin(a)*r-260*u,.35+n%7*.19,0,Math.PI*2);c.fill()
+ }
+ }
+ const reveal=clamp((progress-.18)/.56);
+ q('.cover').style.opacity=1-reveal;
+ art.style.opacity=reveal;
+ q('#kg').textContent=String(20+20*Math.floor(progress+.08));
+ if(ready&&reveal>0)window.drawBar(progress,turn);
+}
+let tick=0;
+function watch(){
+ if(tick)return;
+ tick=requestAnimationFrame(()=>{
+ tick=0;
+ if(simple()){paint(active);return}
+ const p=-story.getBoundingClientRect().top/(story.offsetHeight-stage.offsetHeight);
+ paint(4*clamp(p));
+ });
+}
+function go(i){
+ if(i)prepare();
+ turn=0;
+ if(simple()){paint(i);if(story.getBoundingClientRect().top < -stage.offsetHeight*.5)window.scrollTo(0,0);return}
+ const y=story.offsetTop+(story.offsetHeight-stage.offsetHeight)*i/4;
+ window.scrollTo({top:y,behavior:'smooth'});
+}
+q('#next').onclick=()=>{
+ if(active<4){go(active+1);return}
+ q('#coach').focus({preventScroll:true});q('#coach').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+};
+steps.forEach((btn,i)=>btn.onclick=()=>go(i));
+all('.language button').forEach(b=>b.onclick=()=>{
+ language(b.lang==='en');
+ const u=new URL(location.href);
+ if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');
+ try{history.replaceState(null,'',u)}catch{}
+});
+all('[data-open]').forEach(btn=>btn.onclick=()=>q('dialog').showModal());
+goals.forEach((btn,i)=>btn.onclick=()=>select(i));
+q('dialog').onclick=e=>{
+ const b=q('dialog').getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom){
+  if(e.target===q('dialog'))q('dialog').close();
+ }
+};
+all('a[href="#start"]').forEach(a=>a.onclick=()=>{if(simple())paint(0)});
+all('[data-turn]').forEach(b=>b.onclick=()=>{turn+=Number(b.dataset.turn)*.52;paint(progress)});
+let drag;
+art.onpointerdown=e=>{
+ if(!ready||!active)return;
+ drag=[turn,e.clientX];art.setPointerCapture(e.pointerId);
+};
+art.onpointermove=e=>{if(drag){turn=drag[0]+(e.clientX-drag[1])*.009;watch()}};
+art.onpointercancel=art.onpointerup=()=>drag=null;
+window.sceneReady=ok=>{ready=ok;q('.poster').hidden=ok;show(active);paint(progress)};
+const picks=new Set([0,3]);
+let slot=2;
+function updateWeek(){
+ const selected=all('#days button').filter((b,i)=>{b.setAttribute('aria-pressed',String(picks.has(i)));return picks.has(i)});
+ all('#hours button').forEach((b,i)=>b.setAttribute('aria-pressed',String(slot===i)));
+ const line=selected.length?selected.map(b=>b.textContent).join(' + ')+' · '+all('#hours button')[slot].textContent:(en?'Choose at least one day':'Wähle mindestens einen Tag');
+ q('#summary').textContent=line;
+ q('#total').textContent=selected.length*45+' MIN';
+ q('#preview').disabled=!selected.length;
+ q('#preview').style.opacity=selected.length?'1':'.55';
+ q('#choice').textContent=selected.length?line+' / '+selected.length+' × 45 min':'';
+}
+function options(id,de,eng){
+ de.forEach((name,i)=>{
+ const b=document.createElement('button');
+ b.dataset.de=name;b.dataset.en=eng[i];
+ b.onclick=()=>{if(id==='#hours')slot=i;else if(picks.has(i))picks.delete(i);else picks.add(i);updateWeek()};
+ q(id).append(b);
+ });
+}
+options('#days',['Mo','Di','Mi','Do','Fr'],['Mon','Tue','Wed','Thu','Fri']);
+options('#hours',['Morgens','Mittags','Abends'],['Morning','Noon','Evening']);
+q('#preview').onclick=()=>{q('#choice').hidden=false;q('dialog').showModal()};
+all('[data-open]').forEach(b=>b.addEventListener('click',()=>q('#choice').hidden=true));
+language(en);updateWeek();paint(0);watch();
+for(const event of ['pointerdown','wheel','touchstart','keydown'])window.addEventListener(event,prepare,{once:true,passive:true});
+addEventListener('scroll',watch,{passive:true});addEventListener('resize',watch);
+reduce.addEventListener('change',watch);
+})();
+</script>
+
+</body></html>

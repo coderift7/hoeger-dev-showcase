@@ -24,6 +24,9 @@ let running = false
 let pausedInside = false
 const stop = document.querySelector('.stopflight')
 
+const resting = hill && wing && typeof createRestingWings === 'function' ? createRestingWings(wing) : null
+if (resting) wing.addEventListener('load', paint)
+
 function seek() {
   if (!running && video?.duration && !video.seeking && Math.abs(desired-video.currentTime) > .003) {
     video.currentTime = desired
@@ -35,7 +38,7 @@ function magnify(t, flight, w, h) {
   const cover = Math.max(w/1280, h/720)
   const pos = .70 - .32 * clamp(flight/.43) + .30 * clamp((flight-.60)/.31)
   const open = smooth(.655,.845,t)
-  // End at the selected open-wing framing. Reserve the last scroll distance for a still hold.
+  // End at the selected open-wing framing. Once the camera stops, only the wings can move.
   const close = smooth(.85,.96,t)
   const fit = Math.max(cover, Math.min(.79*w/282, .65*h/188))
   const wide = smooth(1.15,1.85,w/h)
@@ -96,6 +99,9 @@ function paint() {
     copy.style.transform = 'translateY('+(-fade*58)+'px)'
     copy.inert = fade>.95
     if (pausedInside && (t<=.005 || t>=.997 || reduce.matches)) pausedInside = false
+    const rest = pausedInside || running || reduce.matches ? 0 : smooth(.916,.96,t)
+    if(resting) resting(rest)
+    frame.toggleAttribute('data-landed',rest >= 1)
     stop.hidden = !running && !pausedInside
     const action = running ? 'Pause' : document.documentElement.lang === 'en' ? 'Resume' : 'Fortsetzen'
     if (stop.textContent !== action) stop.textContent = action
@@ -176,7 +182,7 @@ if (hill) {
     ['.copy small span','One-to-one coaching'],
     ['.copy p','Facing a career decision? In our one-to-one sessions, we’ll take a closer look at what matters to you and work out what you’d like to try next.'],
     ['.journey span','Start the flight'],
-    ['.bottom span:last-child','Concept by hoeger.dev'],
+    ['.bottom span:last-of-type','Concept by hoeger.dev'],
     ['#start small','A new perspective'],
     ['#start h2','What do you see when you look closer?'],
     ['.prompt','What’s on your mind?'],
@@ -184,7 +190,6 @@ if (hill) {
     ['footer a[href="#top"]','Back to the summit'],
     ['footer a[href$="impressum/"]','Legal notice'],
     ['footer a[href$="datenschutz/"]','Privacy (in German)'],
-    ['footer a[href^="../hebelwerk"]','Training demo']
   ].map(([selector, english]) => {
     const node = document.querySelector(selector)
     return {node, english, german:node?.textContent}
